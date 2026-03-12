@@ -51,11 +51,14 @@ Instead of running `setup.sh`, you can manually edit `~/.claude/settings.json` o
   "env": {
     "TRACE_TO_BRAINTRUST": "true",
     "BRAINTRUST_CC_PROJECT": "project-name-to-send-cc-traces-to",
+    "BRAINTRUST_CC_PROJECT_ID": "optional-project-id-to-skip-name-lookup",
     "BRAINTRUST_API_KEY": "sk-yourkey",
     "BRAINTRUST_DEBUG": "false"
   }
 }
 ```
+
+`BRAINTRUST_CC_PROJECT_ID` can be used instead of `BRAINTRUST_CC_PROJECT` when the project ID is known. It bypasses the name-to-ID lookup entirely, which is more reliable for programmatic/CI use cases where the project ID is stable but the name could change.
 
 #### add claude code trace to an existing trace
 
