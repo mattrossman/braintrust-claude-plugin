@@ -10,6 +10,7 @@ export SESSION_STATE_DIR="$HOME/.claude/state/braintrust_sessions"
 export DEBUG="${BRAINTRUST_CC_DEBUG:-false}"
 export API_KEY="${BRAINTRUST_API_KEY}"
 export PROJECT="${BRAINTRUST_CC_PROJECT:-claude-code}"
+export PROJECT_ID_OVERRIDE="${BRAINTRUST_CC_PROJECT_ID:-}"
 export APP_URL="${BRAINTRUST_APP_URL:-https://www.braintrust.dev}"
 
 # Parent span configuration (for attaching to an existing trace)
@@ -132,8 +133,16 @@ check_requirements() {
 }
 
 # Get or create project ID (cached per project name)
+# If BRAINTRUST_CC_PROJECT_ID is set, returns it directly without an API call
 get_project_id() {
     local name="$1"
+
+    # Short-circuit if project ID is explicitly provided
+    if [ -n "$PROJECT_ID_OVERRIDE" ]; then
+        echo "$PROJECT_ID_OVERRIDE"
+        return 0
+    fi
+
     local cache_key="project_id_$name"
 
     # Check cache first
